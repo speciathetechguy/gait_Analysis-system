@@ -36,7 +36,7 @@ A web dashboard for managing patient records and monitoring gait sensor data. Th
 
    These are public client credentials intended to be used with Supabase Row Level Security. Do not put a Supabase service-role key in a `NEXT_PUBLIC_` variable.
 
-  For firmware ingestion, configure `SUPABASE_SERVICE_ROLE_KEY` and `GAIT_INGEST_TOKEN` in the server's `.env.local`. The service-role key must remain server-side; the gateway firmware uses only the matching ingest token.
+   For firmware ingestion, configure `SUPABASE_SERVICE_ROLE_KEY` and `GAIT_INGEST_TOKEN` in the server's `.env.local`. The service-role key must remain server-side; the gateway firmware uses only the matching ingest token.
 
 3. Apply the complete database schema in your Supabase SQL Editor:
 
