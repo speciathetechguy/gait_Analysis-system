@@ -46,26 +46,7 @@ A web dashboard for managing patient records and monitoring gait sensor data. Th
 
    Run this once on a new database before starting the application. It creates the tables, constraints, status trigger, row-level security policies, grants, and Realtime publication entry.
 
-   For an existing database, run this one-time addition in the SQL Editor before using online-device status:
-
-   ```sql
-   ALTER TABLE public.devices
-     ADD COLUMN IF NOT EXISTS last_seen_at timestamptz;
-   ```
-
-   For per-sensor simulated-data labels, also run this once. The second statement marks existing rows for the known demo device as synthetic:
-
-   ```sql
-   ALTER TABLE public.reading_values
-     ADD COLUMN IF NOT EXISTS is_simulated boolean NOT NULL DEFAULT false;
-
-   UPDATE public.reading_values AS value
-   SET is_simulated = true
-   FROM public.gait_readings AS reading
-   JOIN public.devices AS device ON device.id = reading.device_id
-   WHERE value.reading_id = reading.id
-     AND device.device_code = 'DEMO-GAIT-001';
-   ```
+   For an existing database, run [`supabase/migrations/20261201150000_add_device_and_reading_columns.sql`](./supabase/migrations/20261201150000_add_device_and_reading_columns.sql) once in the Supabase SQL Editor. It adds device heartbeat and simulated-reading columns and marks existing demo-device readings as synthetic.
 
 4. Start the development server:
 
